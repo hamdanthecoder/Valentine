@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 Valentine's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:       #c0395a;
+      --blush:      #f7c5d0;
+      --cream:      #fff8f0;
+      --gold:       #c9a84c;
+      --deep:       #1a0a0f;
+      --petal:      #f9dde5;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      background: var(--deep);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Particle Canvas ── */
+    #particle-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Background gradient orbs ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 600px; height: 600px; background: #8b1a3a; top: -100px; left: -100px; animation: drift1 18s ease-in-out infinite; }
+    .orb-2 { width: 400px; height: 400px; background: #c0395a; bottom: -80px; right: -80px; animation: drift2 14s ease-in-out infinite; }
+    .orb-3 { width: 300px; height: 300px; background: #c9a84c; top: 40%; left: 40%; animation: drift3 20s ease-in-out infinite; }
+
+    @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+    @keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,30px)} }
+    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(40px,-30px)} 66%{transform:translate(-40px,20px)} }
+
+    /* ── Layout ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    /* ── Left decorative panel ── */
+    .decor-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      animation: fadeSlideLeft 1s ease both;
+    }
+
+    .big-heart {
+      font-size: 120px;
+      line-height: 1;
+      filter: drop-shadow(0 0 40px rgba(192, 57, 90, 0.8));
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      15%      { transform: scale(1.12); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.06); }
+    }
+
+    .decor-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 56px);
+      font-style: italic;
+      color: var(--cream);
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 0 30px rgba(201, 168, 76, 0.5);
+    }
+
+    .decor-title span {
+      display: block;
+      font-style: normal;
+      font-size: 0.5em;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 8px auto;
+    }
+
+    .decor-quote {
+      font-size: 18px;
+      color: rgba(247, 197, 208, 0.7);
+      text-align: center;
+      font-style: italic;
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    .petals-row {
+      display: flex;
+      gap: 16px;
+      font-size: 28px;
+      opacity: 0.6;
+    }
+
+    .petals-row span {
+      animation: sway 3s ease-in-out infinite;
+    }
+    .petals-row span:nth-child(2) { animation-delay: 0.4s; }
+    .petals-row span:nth-child(3) { animation-delay: 0.8s; }
+    .petals-row span:nth-child(4) { animation-delay: 1.2s; }
+    .petals-row span:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes sway {
+      0%,100% { transform: rotate(-10deg) translateY(0); }
+      50%      { transform: rotate(10deg) translateY(-6px); }
+    }
+
+    /* ── Form Card ── */
+    .form-card {
+      background: linear-gradient(135deg, rgba(255,248,240,0.07), rgba(255,248,240,0.03));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: 24px;
+      padding: clamp(32px, 4vw, 56px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(201,168,76,0.2);
+      animation: fadeSlideRight 1s ease both;
+    }
+
+    .form-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--cream);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-subheading {
+      font-size: 15px;
+      color: rgba(247, 197, 208, 0.6);
+      text-align: center;
+      margin-bottom: 36px;
+      letter-spacing: 0.05em;
+    }
+
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .field-group input[type="text"] {
+      width: 100%;
+      background: rgba(255,248,240,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .field-group input[type="text"]::placeholder {
+      color: rgba(255,248,240,0.25);
+      font-style: italic;
+    }
+
+    .field-group input[type="text"]:focus {
+      border-color: var(--gold);
+      background: rgba(255,248,240,0.1);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12), 0 4px 20px rgba(201,168,76,0.1);
+    }
+
+    /* Photo upload */
+    .photo-upload-area {
+      position: relative;
+      border: 2px dashed rgba(201,168,76,0.35);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      background: rgba(255,248,240,0.03);
+      overflow: hidden;
+    }
+
+    .photo-upload-area:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .photo-upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 36px; margin-bottom: 8px; }
+
+    .upload-label {
+      display: block;
+      font-size: 15px;
+      color: rgba(247, 197, 208, 0.7);
+      font-style: italic;
+    }
+
+    .upload-hint {
+      display: block;
+      font-size: 12px;
+      color: rgba(247, 197, 208, 0.35);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .preview-thumb {
+      display: none;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 12px auto 0;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--rose), #8b1a3a);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 8px 32px rgba(192,57,90,0.45);
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s;
+    }
+
+    .submit-btn:hover::before { left: 100%; }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(192,57,90,0.6); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn .btn-heart { margin-left: 8px; animation: heartbeat 2s infinite; display: inline-block; }
+
+    /* Animations */
+    @keyframes fadeSlideLeft  { from { opacity:0; transform:translateX(-40px); } to { opacity:1; transform:none; } }
+    @keyframes fadeSlideRight { from { opacity:0; transform:translateX(40px);  } to { opacity:1; transform:none; } }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-wrap { grid-template-columns: 1fr; padding: 24px 16px; gap: 24px; }
+      .decor-panel { padding-top: 20px; }
+      .big-heart { font-size: 70px; }
+    }
+
+    /* Error shake */
+    @keyframes shake {
+      0%,100% { transform:translateX(0); }
+      20%      { transform:translateX(-8px); }
+      40%      { transform:translateX(8px); }
+      60%      { transform:translateX(-6px); }
+      80%      { transform:translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="page-wrap">
+
+    <!-- Left Decor -->
+    <div class="decor-panel">
+      <div class="big-heart">❤️</div>
+      <div class="decor-title">
+        <span>A message of love</span>
+        Happy Valentine's Day
+      </div>
+      <div class="divider"></div>
+      <p class="decor-quote">"The best thing to hold onto in life is each other."</p>
+      <div class="petals-row">
+        <span>🌹</span><span>💐</span><span>🌸</span><span>💐</span><span>🌹</span>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <h2 class="form-heading">Create Your Love Letter</h2>
+      <p class="form-subheading">Fill in the details to craft a special surprise</p>
+
+      <form id="valentine-form">
+        <div class="field-group">
+          <label for="sender">Your Name</label>
+          <input type="text" id="sender" name="sender" placeholder="Who is sending love?" required>
+        </div>
+
+        <div class="field-group">
+          <label for="receiver">Your Lover's Name</label>
+          <input type="text" id="receiver" name="receiver" placeholder="Who receives your heart?" required>
+        </div>
+
+        <div class="field-group">
+          <label>Upload Their Photo</label>
+          <div class="photo-upload-area" id="upload-area">
+            <input type="file" id="photo-input" name="photo" accept="image/*">
+            <div class="upload-icon">📷</div>
+            <span class="upload-label">Tap to choose a photo</span>
+            <span class="upload-hint">JPG, PNG, WEBP supported</span>
+            <img class="preview-thumb" id="preview-thumb" alt="Preview">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Send My Love <span class="btn-heart">💌</span>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Particle system ──
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const EMOJIS = ['❤️','💕','🌹','✨','💖','💗','🌸'];
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(initial) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+        this.size = 10 + Math.random() * 14;
+        this.speed = 0.4 + Math.random() * 0.8;
+        this.drift = (Math.random() - 0.5) * 0.6;
+        this.opacity = 0.15 + Math.random() * 0.4;
+        this.emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = 0.02 + Math.random() * 0.03;
+      }
+      update() {
+        this.y -= this.speed;
+        this.wobble += this.wobbleSpeed;
+        this.x += Math.sin(this.wobble) * 0.5 + this.drift;
+        if (this.y < -30) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText(this.emoji, this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 35; i++) particles.push(new Particle());
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // ── Photo preview ──
+    const photoInput = document.getElementById('photo-input');
+    const previewThumb = document.getElementById('preview-thumb');
+    const uploadIcon = document.querySelector('.upload-icon');
+    const uploadLabel = document.querySelector('.upload-label');
+
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        previewThumb.src = e.target.result;
+        previewThumb.style.display = 'block';
+        uploadIcon.textContent = '✅';
+        uploadLabel.textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ── Form submit ──
+    document.getElementById('valentine-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const sender   = document.getElementById('sender').value.trim();
+      const receiver = document.getElementById('receiver').value.trim();
+      const file     = photoInput.files[0];
+
+      if (!sender || !receiver) {
+        document.querySelector('.form-card').classList.add('shake');
+        setTimeout(() => document.querySelector('.form-card').classList.remove('shake'), 400);
+        return;
+      }
+
+      const save = (imgUrl) => {
+        localStorage.setItem('valentineData', JSON.stringify({ sender, receiver, imgUrl: imgUrl || null }));
+        window.location.href = 'celebrate.html';
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => save(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        save(null);
+      }
+    });
+  </script>
+</body>
+</html>
